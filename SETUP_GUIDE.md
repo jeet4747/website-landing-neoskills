@@ -73,6 +73,7 @@ Working local values:
 VITE_BACKEND_URL=http://localhost:4000
 VITE_ADMIN_PASSWORD=neoskills2026
 VITE_RECAPTCHA_SITE_KEY=6LcOXOgtAAAAACQR5nrlqBYsQ67QnvD0Wj-tsDuV
+VITE_LEAD_EMAIL=neoskillstech@gmail.com
 ```
 
 | Variable | Purpose |
@@ -80,6 +81,7 @@ VITE_RECAPTCHA_SITE_KEY=6LcOXOgtAAAAACQR5nrlqBYsQ67QnvD0Wj-tsDuV
 | `VITE_BACKEND_URL` | API base URL. Local = `http://localhost:4000`. **Production = leave EMPTY** (same-origin) |
 | `VITE_ADMIN_PASSWORD` | Password shown in the admin UI |
 | `VITE_RECAPTCHA_SITE_KEY` | reCAPTCHA v2 **site** key rendered by the forms |
+| `VITE_LEAD_EMAIL` | Gmail inbox that receives EmailJS inquiry notifications (defaults to `neoskillstech@gmail.com`) |
 | `VITE_API_URL` | optional extra API base |
 
 > ⚠️ Only variables prefixed with `VITE_` reach the browser. Anything else is ignored at build time.
@@ -233,7 +235,7 @@ Full step-by-step is in [`DEPLOY.md`](./DEPLOY.md). Summary:
    - **Start command:** `node server/index.cjs`
    - **Plan:** Free
 3. Add **environment variables on Render** (not in git — `.env` is gitignored):
-   `DATABASE_URL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_PASSWORD`, `RECAPTCHA_SECRET_KEY`, `LEAD_EMAIL`, plus **one** email API key (`RESEND_API_KEY`, …).
+   `DATABASE_URL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `ADMIN_PASSWORD`, `RECAPTCHA_SECRET_KEY`, `LEAD_EMAIL`, plus **one** email API key (`RESEND_API_KEY`, …). Optionally add `VITE_LEAD_EMAIL` if the EmailJS inbox differs from `neoskillstech@gmail.com`.
    Leave `VITE_BACKEND_URL` **unset**.
 4. Visit `/api/health` → `{"status":"ok","db":true}`.
 5. **cron-job.org** pings `/api/health` every 5 min so the free instance doesn't sleep.

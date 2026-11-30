@@ -1,8 +1,78 @@
 import emailjs from '@emailjs/browser'
-import { EMAILJS_SERVICE, EMAILJS_TEMPLATE_INQUIRY, EMAILJS_PUBLIC_KEY } from './emailjs'
+import {
+  EMAILJS_SERVICE,
+  EMAILJS_TEMPLATE_INQUIRY,
+  EMAILJS_TEMPLATE_ENROLL,
+  EMAILJS_PUBLIC_KEY,
+} from './emailjs'
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || ''
 const BACKEND_TIMEOUT_MS = 6000
+
+// Inquiry notifications must always land in the team's Gmail inbox.
+// Enrollment receipts go to the student instead.
+const LEAD_INBOX = import.meta.env.VITE_LEAD_EMAIL || 'neoskillstech@gmail.com'
+const PLACEHOLDER_EMAIL = /not-provided@|@counsellor-popup|^$/i
+
+function usableEmail(email) {
+  return email && !PLACEHOLDER_EMAIL.test(email) ? email : ''
+}
+
+function buildEmailjsParams({ payload, meta, templateId, custom }) {
+  const isEnrollment = templateId === EMAILJS_TEMPLATE_ENROLL
+  const leadEmail = usableEmail(payload.email)
+  const toEmail = isEnrollment ? payload.email : LEAD_INBOX
+  const replyTo = isEnrollment ? LEAD_INBOX : leadEmail
+
+  const common = {
+    // Legacy inquiry-template variables (kept for the current dashboard template).
+    name: payload.name,
+    email: payload.email,
+    phone: payload.phone,
+    course: payload.course,
+    message: payload.message,
+    'g-recaptcha-response': payload['g-recaptcha-response'],
+
+    // Explicit routing variables. Set EmailJS "To Email" to {{to_email}}.
+    to_email: toEmail,
+    to_name: isEnrollment ? payload.name : 'NeoSkills Team',
+    reply_to: replyTo,
+    from_name: isEnrollment ? 'NeoSkills Enrollments' : `NeoSkills Lead (${payload.source})`,
+    lead_email: leadEmail || 'Not provided',
+
+    // Enrollment-template aliases.
+    user_name: payload.name,
+    user_email: payload.email,
+    user_phone: payload.phone,
+    user_course: payload.course,
+    user_message: payload.message,
+
+    // Traceability for the email body.
+    source: payload.source,
+    page_title: meta.pageTitle || '',
+    page_url: meta.fullUrl || '',
+    page_path: meta.pagePath || '',
+    landing_page: meta.landingPage || '',
+    referrer: meta.referrer || '',
+    device: meta.device || '',
+    page_location: meta.fullUrl
+      ? `${meta.pageTitle || meta.pagePath} — ${meta.fullUrl}`
+      : '',
+    utm_source: meta.utm_source || '',
+    utm_medium: meta.utm_medium || '',
+    utm_campaign: meta.utm_campaign || '',
+    gclid: meta.gclid || '',
+    fbclid: meta.fbclid || '',
+  }
+
+  return {
+    ...common,
+    ...(custom || {}),
+    // Routing is forced so a form can never accidentally send a lead elsewhere.
+    to_email: toEmail,
+    reply_to: replyTo,
+  }
+}
 
 function getLeadMeta() {
   if (typeof window === 'undefined') return {}
@@ -58,14 +128,7 @@ export async function submitLead(lead, opts = {}) {
     ...meta,
   }
 
-  const params = emailjsParams || {
-    name: payload.name,
-    email: payload.email,
-    phone: payload.phone,
-    course: payload.course,
-    message: payload.message,
-    'g-recaptcha-response': payload['g-recaptcha-response'],
-  }
+  const params = buildEmailjsParams({ payload, meta, templateId, custom: emailjsParams })
 
   // ── 1. Persist on the backend (never fail the whole submit if this hiccups) ──
   let storedOnBackend = false

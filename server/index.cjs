@@ -532,13 +532,23 @@ app.get('/api/job-applications', requireAdmin, async (req, res) => {
 // ─── Leads (contact / callback forms) ───
 const LEAD_INBOX = process.env.LEAD_EMAIL || 'contact@neoskills.co.in'
 
-const sendLeadEmail = async ({ name, email, phone, course, message, source }) => {
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[ch]))
+
+const sendLeadEmail = async (lead) => {
+  const {
+    name, email, phone, course, message, source,
+    landingPage, pagePath, fullUrl, pageUrl, pageTitle, referrer,
+    utm_source, utm_medium, utm_campaign, device, ip,
+  } = lead
+  const pageLink = fullUrl || pageUrl || landingPage || pagePath || ''
   try {
     await deliverMail({
       from: `"Neoskills Leads" <${MAIL_FROM}>`,
       to: LEAD_INBOX,
       replyTo: email || undefined,
-      subject: `🔔 New Lead${course ? ': ' + course : ''} — ${name}${phone ? ' / ' + phone : ''}`,
+      subject: `🔔 ${esc(source || 'Website')} lead${course ? ': ' + esc(course) : ''} — ${esc(name || 'Unknown')}${phone ? ' / ' + esc(phone) : ''}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="background: #0056D2; padding: 25px; border-radius: 10px 10px 0 0;">
@@ -546,13 +556,17 @@ const sendLeadEmail = async ({ name, email, phone, course, message, source }) =>
           </div>
           <div style="background: #f9f9f9; padding: 25px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
             <table style="width: 100%; border-collapse: collapse;">
-              <tr><td style="padding: 8px 0; color: #666; width: 110px;">Name</td><td style="padding: 8px 0; font-weight: bold;">${name || 'N/A'}</td></tr>
-              <tr><td style="padding: 8px 0; color: #666;">Phone</td><td style="padding: 8px 0; font-weight: bold;">${phone || 'N/A'}</td></tr>
-              <tr><td style="padding: 8px 0; color: #666;">Email</td><td style="padding: 8px 0;">${email ? `<a href="mailto:${email}" style="color: #0056D2;">${email}</a>` : 'N/A'}</td></tr>
-              <tr><td style="padding: 8px 0; color: #666;">Interest</td><td style="padding: 8px 0;">${course || 'N/A'}</td></tr>
-              <tr><td style="padding: 8px 0; color: #666;">Source</td><td style="padding: 8px 0;">${source || 'website'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666; width: 130px;">Name</td><td style="padding: 8px 0; font-weight: bold;">${esc(name || 'N/A')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Phone</td><td style="padding: 8px 0; font-weight: bold;">${esc(phone || 'N/A')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Email</td><td style="padding: 8px 0;">${email ? `<a href="mailto:${esc(email)}" style="color: #0056D2;">${esc(email)}</a>` : 'N/A'}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Interest</td><td style="padding: 8px 0;">${esc(course || 'N/A')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Source</td><td style="padding: 8px 0; font-weight: bold;">${esc(source || 'website')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Page</td><td style="padding: 8px 0;">${esc(pageTitle || pagePath || 'N/A')}${pageLink ? `<br><a href="${esc(pageLink)}" style="color: #0056D2; font-size: 12px;">${esc(pageLink)}</a>` : ''}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Referrer</td><td style="padding: 8px 0; font-size: 12px;">${esc(referrer || 'N/A')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Campaign</td><td style="padding: 8px 0;">${esc([utm_source, utm_medium, utm_campaign].filter(Boolean).join(' / ') || 'N/A')}</td></tr>
+              <tr><td style="padding: 8px 0; color: #666;">Device / IP</td><td style="padding: 8px 0;">${esc(device || 'unknown')} / ${esc(ip || 'N/A')}</td></tr>
             </table>
-            ${message ? `<div style="margin-top: 16px; padding: 12px; background: white; border-radius: 8px; border-left: 3px solid #0056D2;"><p style="margin: 0; color: #333; font-size: 14px;">${message}</p></div>` : ''}
+            ${message ? `<div style="margin-top: 16px; padding: 12px; background: white; border-radius: 8px; border-left: 3px solid #0056D2;"><p style="margin: 0; color: #333; font-size: 14px;">${esc(message)}</p></div>` : ''}
             <p style="margin-top: 20px; color: #999; font-size: 12px;">Submitted via NeoSkills website</p>
           </div>
         </div>
@@ -643,7 +657,7 @@ app.post('/api/leads', async (req, res) => {
     // time out on hosts that block the ports, which would stall the form).
     const emailProvider = hasEmailProvider()
     if (emailProvider) {
-      sendLeadEmail({ name, email, phone, course, message, source }).catch(() => {})
+      sendLeadEmail(lead).catch(() => {})
     }
 
     res.json({ success: true, lead, emailProvider })

@@ -488,18 +488,31 @@ External Services:
 
 ### Template Variable Reference
 
+**Critical recipient setting:** in both templates, set **To Email** to `{{to_email}}`
+(or hardcode `neoskillstech@gmail.com` for inquiries). The app now sends
+`to_email` automatically: inquiries → `neoskillstech@gmail.com`, enrollment
+receipts → the student's email. If **To Email** is set to `{{email}}`, leads will
+NOT reach the team inbox — change it to `{{to_email}}`.
+
 **Inquiry Template (`template_a2o3cnp`):**
 ```
+{{to_email}}   — Fixed team inbox (do not edit in forms)
+{{reply_to}}   — Lead's email, so "Reply" goes to the lead
+{{lead_email}} — Lead's email for display (use this in the body, not {{email}})
 {{name}}       — Sender's full name
-{{email}}      — Sender's email
 {{phone}}      — Sender's phone
 {{course}}     — Course or subject of inquiry
-{{experience}} — Experience level (optional)
+{{source}}     — Form/module that submitted the lead
+{{page_title}} — Page title where the lead came from
+{{page_url}}   — Full clickable page URL
+{{page_location}} — "Page title — URL"
+{{referrer}}   — Where the visitor came from
 {{message}}    — Message body
 ```
 
 **Enrollment Template (`template_5j2k85s`):**
 ```
+{{to_email}}   — Student's email (receipt recipient)
 {{user_name}}  — Student's full name
 {{user_email}} — Student's email
 {{user_phone}} — Student's phone
@@ -507,6 +520,9 @@ External Services:
 {{Amount}}     — Payment amount
 {{message}}    — Additional notes
 ```
+
+Both templates also receive `{{page_title}}`, `{{page_url}}`, `{{source}}` and
+UTM variables, so they can be added to the email body for traceability.
 
 ### How to Reconnect Gmail
 
