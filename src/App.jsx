@@ -46,6 +46,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const WebinarPage = lazy(() => import('./pages/WebinarPage.jsx'))
 const WorkshopPage = lazy(() => import('./pages/WorkshopPage.jsx'))
 const AiHrPage = lazy(() => import('./pages/AiHrPage.jsx'))
+const CareerAcceleratorPage = lazy(() => import('./pages/CareerAcceleratorPage.jsx'))
 const BlogPage = lazy(() => import('./pages/BlogPage.jsx'))
 const CourseCompare = lazy(() => import('./pages/CourseCompare.jsx'))
 const QuickPay = lazy(() => import('./components/QuickPay.jsx'))
@@ -236,6 +237,7 @@ export default function App() {
               <Route path="/ai-for-pm-manager" element={<WorkshopPage />} />
               <Route path="/ai-for-project-managers" element={<WorkshopPage />} />
               <Route path="/ai-powered-hr" element={<AiHrPage />} />
+              <Route path="/career-accelerator" element={<CareerAcceleratorPage />} />
               <Route path="*" element={
                 <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
                   <div className="text-center max-w-md">

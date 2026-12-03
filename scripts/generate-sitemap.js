@@ -41,6 +41,7 @@ const staticPages = [
   { loc: '/ai-for-pm-manager', priority: '0.9', changefreq: 'weekly' },
   { loc: '/ai-for-project-managers', priority: '0.9', changefreq: 'weekly' },
   { loc: '/ai-powered-hr', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/career-accelerator', priority: '0.9', changefreq: 'weekly' },
 ]
 
 const urls = [
