@@ -758,7 +758,7 @@ app.post('/api/webinars', requireAdmin, async (req, res) => {
 })
 
 // ─── Page Pricing API ───
-const DEFAULT_PAGE_PRICING = { aiHrFee: 25000, aiPmFee: 5999 }
+const DEFAULT_PAGE_PRICING = { aiHrFee: 25000, aiPmFee: 25000 }
 const PAGE_PRICING_KEYS = ['aiHrFee', 'aiPmFee']
 
 app.get('/api/page-pricing', async (req, res) => {

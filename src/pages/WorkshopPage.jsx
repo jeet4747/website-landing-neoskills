@@ -12,7 +12,7 @@ import RecaptchaCheckbox from '../components/RecaptchaCheckbox'
 import { useEnroll } from '../context/EnrollContext'
 
 const WORKSHOP_COURSE = 'AI Essentials for Project Managers Workshop'
-const WORKSHOP_FEE = 5999
+const WORKSHOP_FEE = 25000
 const GST_RATE = 18
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || ''
 const PRICING_API = BACKEND_URL ? `${BACKEND_URL}/api/page-pricing` : '/api/page-pricing'
@@ -230,7 +230,7 @@ export default function WorkshopPage() {
               </div>
 
               <p className="mt-6 text-sm text-white/70">
-                <strong className="text-white">Instructor:</strong> Abhijit Ambulkar, PMP, CPMAI · Live & Hands-On · No Coding Required
+                <strong className="text-white">Format:</strong> Live &amp; Hands-On · No Coding Required
               </p>
             </motion.div>
           </div>
@@ -416,47 +416,6 @@ export default function WorkshopPage() {
             <motion.p {...fadeUp} transition={{ duration: 0.5 }} className="text-sm text-gray-500">
               No coding or technical AI background required.
             </motion.p>
-          </div>
-        </section>
-
-        {/* Instructor */}
-        <section className="py-14 md:py-20 bg-light-gray">
-          <div className="max-w-5xl mx-auto px-4">
-            <motion.div {...fadeUp} transition={{ duration: 0.5 }} className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden md:flex">
-              <div className="bg-gradient-to-br from-primary to-blue-800 p-8 md:w-2/5 flex flex-col items-center justify-center text-white text-center">
-                <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center text-primary text-2xl font-extrabold mb-4">
-                  AA
-                </div>
-                <h3 className="text-xl font-extrabold mb-1">Abhijit Ambulkar</h3>
-                <p className="text-accent text-sm font-semibold">PMP · CPMAI</p>
-                <p className="text-white/75 text-xs mt-3 leading-relaxed">
-                  Project Management Practitioner | AI Transformation Practitioner | Oracle PPM Cloud SME
-                </p>
-                <a href="https://www.linkedin.com/in/abhijit-ambulkar" target="_blank" rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 bg-white text-primary text-xs font-bold px-4 py-2 rounded-full hover:bg-gray-100 transition-colors">
-                  linkedin.com/in/abhijit-ambulkar
-                </a>
-              </div>
-              <div className="p-8 md:w-3/5">
-                <h3 className="text-2xl font-extrabold text-dark mb-4">Your Instructor</h3>
-                <p className="text-gray-500 text-sm mb-6 leading-relaxed">
-                  AI taught by a <strong className="text-primary">Project Management practitioner</strong> —
-                  not a generic technology trainer.
-                </p>
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { big: '20+', label: 'Years of Project Management experience' },
-                    { big: '200+', label: 'Enterprise projects delivered' },
-                    { big: '1,000+', label: 'Professionals mentored' },
-                  ].map((m, i) => (
-                    <div key={i} className="bg-light-gray rounded-xl p-4 text-center">
-                      <p className="text-2xl font-extrabold text-primary">{m.big}</p>
-                      <p className="text-xs text-gray-500 mt-1 leading-relaxed">{m.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
           </div>
         </section>
 

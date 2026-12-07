@@ -45,8 +45,8 @@ export default function AdminDashboard() {
   const [selectedWebinarId, setSelectedWebinarId] = useState('')
   const [webinarsLoading, setWebinarsLoading] = useState(false)
   const [webinarsSearch, setWebinarsSearch] = useState('')
-  const [pagePricing, setPagePricing] = useState({ aiHrFee: 25000, aiPmFee: 5999 })
-  const [savedPagePricing, setSavedPagePricing] = useState({ aiHrFee: 25000, aiPmFee: 5999 })
+  const [pagePricing, setPagePricing] = useState({ aiHrFee: 25000, aiPmFee: 25000 })
+  const [savedPagePricing, setSavedPagePricing] = useState({ aiHrFee: 25000, aiPmFee: 25000 })
   const [pagePricingLoading, setPagePricingLoading] = useState(false)
   const [pagePricingSaving, setPagePricingSaving] = useState(false)
 
@@ -285,7 +285,7 @@ export default function AdminDashboard() {
       const aiPmFee = Number(data?.aiPmFee)
       const next = {
         aiHrFee: Number.isFinite(aiHrFee) && aiHrFee > 0 ? aiHrFee : 25000,
-        aiPmFee: Number.isFinite(aiPmFee) && aiPmFee > 0 ? aiPmFee : 5999,
+        aiPmFee: Number.isFinite(aiPmFee) && aiPmFee > 0 ? aiPmFee : 25000,
       }
       setPagePricing(next)
       setSavedPagePricing(next)
