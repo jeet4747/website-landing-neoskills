@@ -87,7 +87,7 @@ export default function WorkshopPopup() {
                 <X size={18} />
               </button>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-accent uppercase mb-3">
-                <Sparkles size={13} /> 1-Day Practical Workshop | Pune
+                <Sparkles size={13} /> Practical Workshop · 2 Weekends | Pune
               </span>
               <h3 className="text-2xl font-extrabold leading-tight mb-2">AI Essentials for Project Managers</h3>
               <p className="text-white/85 text-sm">
@@ -99,12 +99,12 @@ export default function WorkshopPopup() {
               <div className="grid grid-cols-3 gap-2 mb-5">
                 <div className="bg-light-gray rounded-xl p-3 text-center">
                   <Clock className="text-primary mx-auto mb-1" size={18} />
-                  <p className="text-xs font-bold text-dark">8 Hours</p>
+                  <p className="text-xs font-bold text-dark">2 Weekends</p>
                   <p className="text-[10px] text-gray-500">Hands-on</p>
                 </div>
                 <div className="bg-light-gray rounded-xl p-3 text-center">
                   <Calendar className="text-primary mx-auto mb-1" size={18} />
-                  <p className="text-xs font-bold text-dark">1 Day</p>
+                  <p className="text-xs font-bold text-dark">Pune</p>
                   <p className="text-[10px] text-gray-500">Pune venue</p>
                 </div>
                 <div className="bg-light-gray rounded-xl p-3 text-center">

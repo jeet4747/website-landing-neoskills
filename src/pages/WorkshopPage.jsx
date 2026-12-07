@@ -123,7 +123,7 @@ export default function WorkshopPage() {
           email: form.email,
           phone: form.phone,
           course: WORKSHOP_COURSE,
-          message: 'Reserve my seat for the 1-Day AI Essentials for Project Managers workshop (Pune).',
+          message: 'Reserve my seat for the AI Essentials for Project Managers workshop across 2 weekends (Pune).',
           captchaToken,
           source: 'workshop',
         },
@@ -133,7 +133,7 @@ export default function WorkshopPage() {
             email: form.email,
             phone: form.phone,
             course: WORKSHOP_COURSE,
-            message: 'Reserve my seat for the 1-Day AI Essentials for Project Managers workshop (Pune).',
+            message: 'Reserve my seat for the AI Essentials for Project Managers workshop across 2 weekends (Pune).',
             'g-recaptcha-response': captchaToken,
           },
         }
@@ -168,10 +168,10 @@ export default function WorkshopPage() {
   return (
     <>
       <Helmet>
-        <title>1-Day AI Essentials for Project Managers Workshop | Pune | NeoSkills</title>
-        <meta name="description" content={`1-Day Practical Classroom Workshop in Pune. Learn to use AI as your Project Coordinator, Peer Project Manager and Project Director. Live & hands-on, no coding required. ${formatINR(fee)} + ${GST_RATE}% GST per participant.`} />
-        <meta property="og:title" content="1-Day AI Essentials for Project Managers Workshop | Pune | NeoSkills" />
-        <meta property="og:description" content="Invest 8 hours at NeoSkills. Learn to work with AI as Project Coordinator, Peer Project Manager and Project Director. Reclaim 20-30 hours of capacity every month." />
+        <title>AI Essentials for Project Managers Workshop | 2 Weekends | Pune | NeoSkills</title>
+        <meta name="description" content={`Practical Classroom Workshop in Pune across 2 weekends. Learn to use AI as your Project Coordinator, Peer Project Manager and Project Director. Live & hands-on, no coding required. ${formatINR(fee)} + ${GST_RATE}% GST per participant.`} />
+        <meta property="og:title" content="AI Essentials for Project Managers Workshop | 2 Weekends | Pune | NeoSkills" />
+        <meta property="og:description" content="Join two weekends of practical training at NeoSkills. Learn to work with AI as Project Coordinator, Peer Project Manager and Project Director. Reclaim 20-30 hours of capacity every month." />
       </Helmet>
 
       <div className="min-h-screen bg-white">
@@ -179,7 +179,7 @@ export default function WorkshopPage() {
         <div className="bg-primary border-b border-white/10">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
             <Link to="/" className="text-sm text-white/80 hover:text-white">← Home</Link>
-            <span className="text-xs font-semibold text-accent bg-white/10 px-3 py-1 rounded-full">1-Day Practical Workshop</span>
+            <span className="text-xs font-semibold text-accent bg-white/10 px-3 py-1 rounded-full">Practical Workshop · 2 Weekends</span>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export default function WorkshopPage() {
           <div className="max-w-6xl mx-auto px-4 py-14 md:py-20 relative">
             <motion.div {...fadeUp} transition={{ duration: 0.5 }}>
               <span className="inline-block text-xs md:text-sm font-bold tracking-[0.2em] text-accent mb-4 uppercase">
-                1-Day Practical Classroom Workshop | Pune
+                Practical Classroom Workshop Across 2 Weekends | Pune
               </span>
               <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4">
                 AI Essentials for <span className="text-accent">Project Managers</span>
@@ -223,8 +223,8 @@ export default function WorkshopPage() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80 border-t border-white/15 pt-5">
-                <span className="flex items-center gap-2"><Calendar size={15} className="text-accent" /> 1-Day Classroom Workshop</span>
-                <span className="flex items-center gap-2"><Clock size={15} className="text-accent" /> 8 Hours · 9 AM – 6 PM</span>
+                <span className="flex items-center gap-2"><Calendar size={15} className="text-accent" /> Classroom Workshop · 2 Weekends</span>
+                <span className="flex items-center gap-2"><Clock size={15} className="text-accent" /> Practical, hands-on sessions</span>
                 <span className="flex items-center gap-2"><Users2 size={15} className="text-accent" /> Hotel Venue · Pune</span>
                 <span className="flex items-center gap-2"><Sparkles size={15} className="text-accent" /> Live & Hands-On | No Coding Required</span>
               </div>
@@ -242,7 +242,7 @@ export default function WorkshopPage() {
             <motion.div {...fadeUp} transition={{ duration: 0.5 }} className="text-center max-w-3xl mx-auto mb-10">
               <h2 className="text-2xl md:text-4xl font-extrabold text-dark mb-3">Why This Works</h2>
               <p className="text-gray-600">
-                Invest 8 Hours. <strong>Reclaim 20–30 Hours Every Month.</strong>
+                Invest two weekends. <strong>Reclaim 20–30 Hours Every Month.</strong>
               </p>
               <p className="text-gray-500 text-sm mt-3 max-w-2xl mx-auto leading-relaxed">
                 A Project Manager can spend around 170 working hours every month managing emails, meetings,
@@ -254,7 +254,7 @@ export default function WorkshopPage() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { icon: Clock, big: '8 Hours', label: 'One-day hands-on workshop' },
+                { icon: Clock, big: '2 Weekends', label: 'Hands-on classroom workshop' },
                 { icon: Zap, big: '20–30 Hrs', label: 'Capacity potentially reclaimed every month' },
                 { icon: TrendingUp, big: '240–360 Hrs', label: 'Potential capacity reclaimed in a year' },
                 { icon: IndianRupee, big: formatINR(fee), label: `Investment + ${GST_RATE}% GST → potential to recover far more value in month one` },
@@ -465,9 +465,9 @@ export default function WorkshopPage() {
           <div className="max-w-3xl mx-auto px-4">
             <motion.div {...fadeUp} transition={{ duration: 0.5 }} className="text-center mb-8">
               <h2 className="text-2xl md:text-4xl font-extrabold mb-3">Reserve Your Seat</h2>
-              <p className="text-white/80">Your 8 Hours Could Change How You Work Every Day.</p>
+              <p className="text-white/80">Two Weekends Could Change How You Work Every Day.</p>
               <p className="text-white/60 text-sm mt-2">
-                1-Day Practical Classroom Workshop | Pune (Hotel Venue) |{' '}
+                Practical Classroom Workshop Across 2 Weekends | Pune (Hotel Venue) |{' '}
                 <span className="text-accent font-bold">{formatINR(fee)} + {GST_RATE}% GST per participant</span>
               </p>
             </motion.div>
@@ -476,7 +476,7 @@ export default function WorkshopPage() {
               className="bg-white text-dark rounded-3xl shadow-2xl p-6 md:p-8">
               <div className="grid grid-cols-2 gap-4 mb-6">
                 <div className="bg-light-gray rounded-xl p-4 text-center">
-                  <p className="text-2xl font-extrabold text-primary">8 Hours</p>
+                  <p className="text-2xl font-extrabold text-primary">2 Weekends</p>
                   <p className="text-xs text-gray-500 mt-1">Your investment</p>
                 </div>
                 <div className="bg-light-gray rounded-xl p-4 text-center">
@@ -555,7 +555,7 @@ export default function WorkshopPage() {
               </a>
             </motion.p>
             <motion.p {...fadeUp} transition={{ duration: 0.5 }} className="text-center text-xs text-white/50 mt-2">
-              One Day. Real Project Work. Practical AI.
+              Two Weekends. Real Project Work. Practical AI.
             </motion.p>
           </div>
         </section>
