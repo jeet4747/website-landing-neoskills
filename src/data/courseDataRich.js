@@ -635,6 +635,173 @@ export const capmCourse = {
   },
 }
 
+
+export const pspoInAiCourse = {
+  slug: 'pspo-in-ai',
+  alternateSlugs: ['pspo-ai-certification', 'professional-scrum-product-owner-ai'],
+  category: 'Agile, Scrum',
+  title: 'PSPO in AI Certification Training',
+  fullTitle: 'PSPO in AI Certification Training — Become an AI-Driven Product Owner',
+  icon: 'Award',
+  summary:
+    'Learn how to combine Agile Product Ownership, Scrum practices, and Artificial Intelligence to build smarter products, make data-driven decisions, and deliver greater business value.',
+  description: `Learn how to combine Agile Product Ownership, Scrum practices, and Artificial Intelligence to build smarter products, make data-driven decisions, and deliver greater business value.
+
+Our PSPO in AI training helps professionals understand modern Product Ownership while exploring how AI tools can improve product discovery, backlog management, prioritization, stakeholder collaboration, and product strategy.
+
+## Course Overview
+
+The Professional Scrum Product Owner (PSPO) in AI program is designed for professionals who want to strengthen their Product Ownership skills and understand how Artificial Intelligence is transforming product management.
+
+Through practical learning, participants explore Scrum principles, Product Owner responsibilities, AI-powered product development, and modern product management techniques.
+
+## Why Choose This Training?
+
+- Industry-relevant curriculum
+- Practical, real-world applications
+- Learn modern AI-powered product management techniques
+- Strengthen Agile and Scrum knowledge
+- Instructor-led learning
+- Career-focused professional development
+
+## Career Opportunities
+
+After completing the training, professionals can explore opportunities such as:
+
+- Product Owner
+- Associate Product Manager
+- Product Manager
+- Agile Product Manager
+- Business Analyst
+- Digital Product Manager
+
+## Take the Next Step in Your Product Management Career
+
+Build the skills to manage products strategically, collaborate effectively, and leverage Artificial Intelligence to deliver meaningful business value.
+
+Enroll Today and Become an AI-Ready Product Owner!`,
+  stats: {
+    duration: '4-5 Weeks',
+    nextBatch: 'Launching Soon',
+    level: 'Intermediate',
+    mode: 'Live online (instructor-led)',
+    hours: 'Live instructor-led sessions',
+    certificate: 'NeoSkills course completion certificate',
+    placement: 'Career guidance and interview preparation support',
+  },
+  highlights: [
+    'Combine Agile Product Ownership, Scrum practices, and AI in one practical program',
+    'Learn AI-powered product discovery, backlog refinement, and user story creation',
+    'Apply AI to prioritization, roadmapping, and stakeholder communication',
+    'Practice with real-world product management scenarios and case studies',
+    'Understand how to make data-driven product decisions using AI tools',
+    'Career-focused training for modern, AI-ready Product Owners',
+  ],
+  whoShouldJoin: [
+    'Aspiring Product Owners',
+    'Product Managers',
+    'Business Analysts',
+    'Project Managers',
+    'Scrum Masters',
+    'Agile Professionals',
+    'Software Development Professionals',
+    'Professionals transitioning into Product Management',
+  ],
+  syllabus: [
+    {
+      week: 'Module 1: Introduction to Scrum and Agile',
+      topics: [
+        'Agile principles and Scrum framework',
+        'Scrum roles, events, and artifacts',
+        'Understanding Product Ownership',
+      ],
+    },
+    {
+      week: 'Module 2: Product Owner Responsibilities',
+      topics: [
+        'Product vision and goals',
+        'Managing stakeholder expectations',
+        'Product strategy and value delivery',
+      ],
+    },
+    {
+      week: 'Module 3: Product Backlog Management',
+      topics: [
+        'Creating and managing Product Backlogs',
+        'Writing effective user stories',
+        'Backlog refinement and prioritization',
+        'Estimation and release planning',
+      ],
+    },
+    {
+      week: 'Module 4: Artificial Intelligence in Product Management',
+      topics: [
+        'Introduction to AI and Generative AI',
+        'AI applications in product management',
+        'AI-powered market and competitor research',
+        'AI-assisted product discovery',
+      ],
+    },
+    {
+      week: 'Module 5: AI-Powered Product Ownership',
+      topics: [
+        'Creating user stories using AI',
+        'AI-assisted backlog prioritization',
+        'Product roadmap development',
+        'Using AI for stakeholder communication',
+        'Data-driven product decisions',
+      ],
+    },
+    {
+      week: 'Module 6: Practical Applications and Case Studies',
+      topics: [
+        'Real-world product management scenarios',
+        'AI tools and practical exercises',
+        'Product planning and execution',
+        'Measuring product success',
+      ],
+    },
+  ],
+  certificate: {
+    title: 'PSPO in AI — course completion certificate',
+    description:
+      'NeoSkills provides a course completion certificate for this program. Official Scrum.org/Product Owner credentials, where pursued separately, are issued by the respective accrediting body when you meet their exam and eligibility rules.',
+    image: '/images/nsl-logo.svg',
+  },
+  feeDetails: {
+    training: 18500,
+    exam: 0,
+    total: 18500,
+    emi: 'EMI or installment options may be available — ask admissions',
+    refund: 'Refund and transfer policy as per NeoSkills enrollment terms',
+    includes: ['Live training and mentor support', 'Practical AI exercises and case studies', 'Career guidance and interview preparation support'],
+  },
+  feeDisclaimer:
+    'Listed fee is the NeoSkills training fee. 18% GST is applicable at checkout. Any external certification/exam fees, if you choose to pursue them separately, are not included unless stated.',
+  examBody: 'NeoSkills',
+  examBodyUrl: 'https://www.neoskills.co.in',
+  certValidity: 'Course completion — no expiry',
+  enrollmentCount: 0,
+  careerOpportunities: [
+    'Product Owner',
+    'Associate Product Manager',
+    'Product Manager',
+    'Agile Product Manager',
+    'Business Analyst',
+    'Digital Product Manager',
+  ],
+  trainers: [
+    {
+      name: 'NeoSkills Instructor Team',
+      role: 'Certified practitioner trainers',
+      experience: '10+ years combined',
+      certifications: 'Agile, Scrum, and AI product management expertise',
+      image: '/images/nsl_logo__Logo_.svg',
+      bio: 'NeoSkills trainers combine product ownership, Agile delivery, and practical AI workflow experience to help professionals apply modern product management techniques on the job.',
+    },
+  ],
+}
+
 export const courseCategories = [
   { slug: 'project-management', name: 'Project Management' },
   { slug: 'cloud-computing', name: 'Cloud Computing' },

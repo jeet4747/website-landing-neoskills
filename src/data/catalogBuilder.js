@@ -5,6 +5,7 @@ import {
   azureAiTrainingCourse,
   itil5FoundationCourse,
   capmCourse,
+  pspoInAiCourse,
   courseCategories as baseCourseCategories,
 } from './courseDataRich.js'
 
@@ -107,6 +108,7 @@ function certificateImageFor(row) {
 
 function pickRichTemplate(row) {
   const t = (row.title || '').toLowerCase()
+  if (row.slug === 'pspo-in-ai-certification-training' || (t.includes('pspo') && t.includes('ai'))) return pspoInAiCourse
   if (t.includes('pmp')) return pmpCourse
   if (t.includes('capm')) return capmCourse
   if (t.includes('itil')) return itil5FoundationCourse
@@ -228,6 +230,10 @@ function defaultCareerRoles(row) {
   // Scrum Alliance — CSM (Certified Scrum Master)
   if (t.includes('csm') || t.includes('certified scrum master')) {
     return ['Scrum Master', 'Agile Coach', 'Team Coach', 'Project Facilitator']
+  }
+  // PSPO in AI
+  if (t.includes('pspo') && t.includes('ai')) {
+    return ['Product Owner', 'Associate Product Manager', 'Product Manager', 'Agile Product Manager', 'Business Analyst', 'Digital Product Manager']
   }
   // Scrum.org — PSPO II (Professional Scrum Product Owner II)
   if (t.includes('pspo') && (t.includes('ii') || t.includes('2'))) {

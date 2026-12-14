@@ -321,6 +321,15 @@ export const courseStructure = {
             trainingExam: 15000,
           },
           {
+            title: 'PSPO in AI Certification Training',
+            icon: Award,
+            description: 'Become an AI-driven Product Owner by combining Agile Product Ownership, Scrum practices, and Artificial Intelligence.',
+            level: 'Intermediate',
+            duration: '4-5 weeks',
+            cohort: 'Launching Soon',
+            trainingExam: 18500,
+          },
+          {
             title: 'Advanced Certified Scrum Product Owner (A-CSPO)',
             icon: Award,
             description: 'Advanced product ownership, roadmapping, and stakeholder management.',
