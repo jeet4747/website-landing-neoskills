@@ -523,7 +523,7 @@ function mergeRich(row, gen, rich) {
     trainers: rich.trainers?.length ? rich.trainers : gen.trainers,
     certificate: {
       ...rich.certificate,
-      image: certificateImageFor(row),
+      image: rich.certificate?.image || certificateImageFor(row),
     },
     feeDetails: {
       training,
